@@ -185,4 +185,4 @@ For issues and questions:
 
 ---
 
-**Built by the Trading Scout Team** 💎
+**Built by MatriX** 💎
