@@ -1,0 +1,197 @@
+# ============================================================================
+# Trading Scout MVP - Configuration File
+# ============================================================================
+# This file contains all configuration parameters for the system
+# Copy to settings.yaml and customize as needed
+
+# ----------------------------------------------------------------------------
+# Application
+# ----------------------------------------------------------------------------
+app:
+  name: "Trading Scout MVP"
+  version: "0.1.0"
+  environment: "development"  # development, staging, production
+  debug: true
+
+# ----------------------------------------------------------------------------
+# Telegram Bot
+# ----------------------------------------------------------------------------
+telegram:
+  enabled: true
+  token: "${TELEGRAM_BOT_TOKEN}"  # Loaded from .env
+  admin_user_ids: []  # Loaded from .env, format: [123456789, 987654321]
+  notifications:
+    trend_alerts: true
+    trade_alerts: true
+    summary_alerts: true
+    summary_interval_hours: 6
+  quiet_hours:
+    enabled: false
+    start: "22:00"
+    end: "08:00"
+
+# ----------------------------------------------------------------------------
+# Twitter / Bird CLI
+# ----------------------------------------------------------------------------
+twitter:
+  enabled: true
+  api_key: "${BIRD_API_KEY}"
+  api_secret: "${BIRD_API_SECRET}"
+  access_token: "${BIRD_ACCESS_TOKEN}"
+  access_secret: "${BIRD_ACCESS_SECRET}"
+  rate_limit_per_minute: 30
+  search_queries:
+    - "$TOKEN"
+    - "{TOKEN} price"
+    - "buy {TOKEN}"
+    - "{TOKEN} moon"
+  mention_window_minutes: 15
+  max_tweets_per_scan: 100
+
+# ----------------------------------------------------------------------------
+# Database
+# ----------------------------------------------------------------------------
+database:
+  path: "data/db/trading_scout.db"
+  backup_enabled: true
+  backup_interval_hours: 24
+  backup_retention_days: 30
+  connection_pool_size: 5
+
+# ----------------------------------------------------------------------------
+# Trading Configuration
+# ----------------------------------------------------------------------------
+trading:
+  initial_balance: 10000.0
+  currency: "USD"
+  max_position_size_percent: 5.0
+  max_positions: 10
+  position_sizing:
+    method: "fixed_percent"  # fixed_percent, kelly, volatility_based
+    percent_per_trade: 5.0
+  exit_rules:
+    take_profit_percent: 10.0
+    stop_loss_percent: 5.0
+    max_hold_time_hours: 4
+    trend_drop_exit: true
+
+# ----------------------------------------------------------------------------
+# Trend Detection
+# ----------------------------------------------------------------------------
+trend_detection:
+  enabled: true
+  min_mentions_threshold: 5
+  trend_multiplier: 3.0
+  velocity_threshold: 2.0
+  baseline_window_minutes: 60
+  smoothing_factor: 0.3  # Exponential moving average
+  scoring:
+    baseline_weight: 1.0
+    velocity_weight: 1.0
+    consistency_weight: 0.5
+  classification:
+    low:
+      min_score: 0
+      max_score: 40
+    medium:
+      min_score: 40
+      max_score: 70
+    high:
+      min_score: 70
+      max_score: 100
+
+# ----------------------------------------------------------------------------
+# Scanning
+# ----------------------------------------------------------------------------
+scanning:
+  enabled: true
+  interval_seconds: 60
+  continuous: true
+  error_handling:
+    max_retries: 3
+    retry_delay_seconds: 5
+    timeout_seconds: 30
+
+# ----------------------------------------------------------------------------
+# x402-Layer Integration
+# ----------------------------------------------------------------------------
+x402:
+  enabled: true
+  network: "base"
+  currency: "usdc"
+  wallet_private_key: "${X402_WALLET_PRIVATE_KEY}"
+  credit_pack:
+    price_usd: 10.0
+    credits_per_pack: 1000
+  endpoint:
+    name: "trading_signals_api"
+    rate_limit_per_minute: 60
+    credits_per_call: 1
+    require_auth: true
+  free_tier:
+    max_searches_per_day: 100
+
+# ----------------------------------------------------------------------------
+# Logging
+# ----------------------------------------------------------------------------
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file:
+    enabled: true
+    path: "data/logs/trading_scout.log"
+    rotation: "10 MB"
+    retention: "30 days"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}"
+  console:
+    enabled: true
+    colorize: true
+
+# ----------------------------------------------------------------------------
+# Dashboard
+# ----------------------------------------------------------------------------
+dashboard:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8000
+  reload: false  # Auto-reload on file changes (dev mode)
+  routes:
+    - path: "/"
+      name: "Home"
+    - path: "/status"
+      name: "Status"
+    - path: "/portfolio"
+      name: "Portfolio"
+    - path: "/trends"
+      name: "Trends"
+    - path: "/trades"
+      name: "Trades"
+    - path: "/api/status"
+      name: "API Status"
+
+# ----------------------------------------------------------------------------
+# Performance
+# ----------------------------------------------------------------------------
+performance:
+  cache_enabled: true
+  cache_ttl_seconds: 60
+  enable_async: true
+  max_workers: 4
+  batch_size: 50
+
+# ----------------------------------------------------------------------------
+# Testing
+# ----------------------------------------------------------------------------
+testing:
+  test_mode: false
+  mock_twitter_data: false
+  mock_price_data: false
+  use_test_database: false
+
+# ----------------------------------------------------------------------------
+# Monitoring
+# ----------------------------------------------------------------------------
+monitoring:
+  health_check_interval_seconds: 30
+  performance_metrics_enabled: true
+  alert_on_error: true
+  alert_on_threshold: true
